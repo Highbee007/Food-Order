@@ -1,0 +1,74 @@
+.meals {
+  max-width: 80rem;
+  width: 100%;
+  margin: 2rem auto;
+  animation: meals-appear 1s ease-out forwards;
+  display: flex;
+  justify-content: space-evenly;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+
+.meals ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 25rem;
+  width: 100%;
+}
+
+
+.card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  background-color: white;
+}
+
+
+@keyframes meals-appear {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media screen and (max-width: 1200px) {
+  .meals {
+    margin: 1rem auto;
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+  }
+}
+
+
+@media screen and (max-width: 800px) {
+  .meals {
+    max-width: 80%;
+    width: 100%;
+    margin: 1rem auto;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+
+  .meals ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 18rem;
+    width: 100%;
+    overflow: hidden;
+  }
+}
