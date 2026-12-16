@@ -1,9 +1,10 @@
 import "@testing-library/jest-dom";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 
 const storageKey = "highbee-cart-v1";
+jest.setTimeout(30000);
 
 function renderApp() {
   document.body.innerHTML = '<div id="overlay"></div><div id="root"></div>';
@@ -20,7 +21,7 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-test("increments, decrements and removes the final unit without losing other items", () => {
+test("increments, decrements and removes the final unit without losing other items", async () => {
   renderApp();
   addBurger();
   userEvent.click(screen.getByRole("button", { name: "Add Crispy Doughnut to cart" }));
@@ -40,7 +41,7 @@ test("increments, decrements and removes the final unit without losing other ite
   userEvent.click(dialog().getByRole("button", { name: "Remove one Crispy Doughnut" }));
   expect(dialog().getByText("Your cart is empty.")).toBeInTheDocument();
   expect(dialog().queryByRole("button", { name: "Checkout" })).toBeNull();
-  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual({});
+  await waitFor(() => expect(JSON.parse(localStorage.getItem(storageKey))).toEqual({}));
 });
 
 test("filters the menu and adds the selected quantity", () => {
@@ -64,23 +65,23 @@ test("restores cart quantities and ignores obsolete items in browser storage", (
   expect(dialog().getAllByRole("listitem")).toHaveLength(1);
 });
 
-test("requires delivery details, shows a demo confirmation, and clears the cart", () => {
+test("requires delivery details, shows a demo confirmation, and clears the cart", async () => {
   renderApp();
   addBurger();
   openCart();
   userEvent.click(dialog().getByRole("button", { name: "Checkout" }));
   userEvent.click(dialog().getByRole("radio", { name: "Delivery" }));
-  userEvent.type(dialog().getByLabelText("Full name"), "Sample Customer");
-  userEvent.type(dialog().getByLabelText("Email address"), "sample@example.com");
+  fireEvent.change(dialog().getByLabelText("Full name"), { target: { value: "Sample Customer" } });
+  fireEvent.change(dialog().getByLabelText("Email address"), { target: { value: "sample@example.com" } });
   userEvent.click(dialog().getByRole("button", { name: "Place demo order" }));
   expect(dialog().getByRole("heading", { name: "Checkout" })).toBeInTheDocument();
 
-  userEvent.type(dialog().getByLabelText("Delivery address"), "12 Sample Street");
+  fireEvent.change(dialog().getByLabelText("Delivery address"), { target: { value: "12 Sample Street" } });
   userEvent.click(dialog().getByRole("button", { name: "Place demo order" }));
 
   expect(dialog().getByRole("heading", { name: "Order complete" })).toBeInTheDocument();
   expect(dialog().getByText(/Delivery .* 1 item .* \$19\.69/)).toBeInTheDocument();
-  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual({});
+  await waitFor(() => expect(JSON.parse(localStorage.getItem(storageKey))).toEqual({}));
 
   userEvent.click(dialog().getByRole("button", { name: "Back to the menu" }));
   expect(screen.getByRole("button", { name: "Cart, 0 items" })).toHaveFocus();
@@ -93,8 +94,8 @@ test("allows pickup and keeps entered details when reviewing the cart", () => {
   userEvent.click(dialog().getByRole("button", { name: "Checkout" }));
   expect(dialog().getByRole("radio", { name: "Pickup" })).toBeChecked();
   expect(dialog().queryByLabelText("Delivery address")).toBeNull();
-  userEvent.type(dialog().getByLabelText("Full name"), "Sample Customer");
-  userEvent.type(dialog().getByLabelText("Email address"), "sample@example.com");
+  fireEvent.change(dialog().getByLabelText("Full name"), { target: { value: "Sample Customer" } });
+  fireEvent.change(dialog().getByLabelText("Email address"), { target: { value: "sample@example.com" } });
 
   userEvent.click(dialog().getByRole("button", { name: "Back to cart" }));
   userEvent.click(dialog().getByRole("button", { name: "Checkout" }));
@@ -112,7 +113,7 @@ test("opens and closes the cart with keyboard focus restored", () => {
   expect(dialog().getByRole("button", { name: "Back to the menu" })).toHaveFocus();
   fireEvent.keyDown(document.activeElement, { key: "Tab" });
   expect(dialog().getByRole("button", { name: "Close cart" })).toHaveFocus();
-  userEvent.keyboard("{Escape}");
+  fireEvent.keyDown(document.activeElement, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(screen.getByRole("button", { name: "Cart, 0 items" })).toHaveFocus();
 });

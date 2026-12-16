@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Header from "./component/Header/Header";
-import MealSummary from "./component/Layout/MealSummary";
-import Meals from "./component/Meals/Meals";
-import Cart from "./component/Cart/Cart";
+import Header from "./components/Header/Header";
+import MealSummary from "./components/Layout/MealSummary";
+import Meals from "./components/Meals/Meals";
+import Cart from "./components/Cart/Cart";
 import CartContextProvider from "./store/CartContextProvider";
 
 export default function App() {

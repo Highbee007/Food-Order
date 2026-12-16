@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from "react";
-import { mealsById } from "../component/Meals/menu";
+import { mealsById } from "../components/Meals/menu";
 import CartContext from "./cart-context";
 
 const storageKey = "highbee-cart-v1";
