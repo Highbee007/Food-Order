@@ -1,22 +1,20 @@
 import classes from "./Header.module.css";
 import HeaderCartButton from "./HeaderCartButton";
-import image from "../../assets/header.jpg";
-import { Fragment } from "react";
-import MealSummary from "../Layout/MealSummary";
 
-const Header = (props) => {
+export default function Header({ onOpenCart }) {
   return (
-    <Fragment>
-      <header className={classes.header}>
-        <h1>HighBeeKitchen</h1>
-        <HeaderCartButton show={props.show} />
-      </header>
-      <div className={classes["main-image"]}>
-        <img src={image} alt="A table full of Delicious Meals" />
+    <header className={classes.header}>
+      <div className={"site-shell " + classes.inner}>
+        <a href="#top" className={classes.brand} aria-label="Highbee Takeout home">
+          <span className={classes.mark} aria-hidden="true">H</span>
+          <span className={classes.wordmark}>highbee<span>TAKEOUT</span></span>
+        </a>
+        <nav aria-label="Main navigation" className={classes.nav}>
+          <a href="#menu">Menu</a>
+          <HeaderCartButton onOpen={onOpenCart} />
+        </nav>
       </div>
-      <MealSummary />
-    </Fragment>
+    </header>
   );
-};
+}
 
-export default Header;

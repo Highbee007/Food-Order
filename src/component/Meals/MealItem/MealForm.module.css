@@ -1,17 +1,17 @@
-.form button {
-  font: inherit;
-  cursor: pointer;
-  background-color: rgb(34, 25, 14);
-  border: 1px solid rgb(34, 25, 14);
-  color: white;
-  padding: 0.25rem 2rem;
-  border-radius: 20px;
-  font-weight: bold;
+.form { display: flex; gap: 0.35rem; }
+
+.form input, .add {
+  min-height: 2.5rem;
+  border: 1px solid #d9cdbf;
+  border-radius: 0.48rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font-size: 0.9rem;
 }
 
+.form input { width: 3.1rem; padding: 0.25rem 0.12rem 0.25rem 0.35rem; }
+.add { min-width: 5.05rem; padding: 0.25rem 0.55rem; border-color: var(--honey); background: var(--honey); font-weight: 800; }
+.add:hover { background: var(--honey-hover); }
+.add span { margin-right: 0.12rem; }
 
-.form button:hover,
-.form button:active {
-  background-color: rgba(70, 50, 27, 0.87);
-  border-color: rgba(70, 50, 27, 0.87);
-}

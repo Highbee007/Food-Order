@@ -1,29 +1,29 @@
 import { useState } from "react";
 import Header from "./component/Header/Header";
+import MealSummary from "./component/Layout/MealSummary";
 import Meals from "./component/Meals/Meals";
 import Cart from "./component/Cart/Cart";
-import CartProvder from "./store/CartContextProvider";
+import CartContextProvider from "./store/CartContextProvider";
 
-function App() {
-  const [cartIsShow, setCartIsShown] = useState(false);
-
-  const showCartHandler = () => {
-    setCartIsShown(true);
-  };
-
-  const hideCartHandler = () => {
-    setCartIsShown(false);
-  };
+export default function App() {
+  const [cartIsOpen, setCartIsOpen] = useState(false);
 
   return (
-    <CartProvder>
-      {cartIsShow && <Cart onClose={hideCartHandler} />}
-      <Header show={showCartHandler} />
-      <main>
+    <CartContextProvider>
+      <a className="skip-link" href="#menu">Skip to menu</a>
+      <Header onOpenCart={() => setCartIsOpen(true)} />
+      <main id="top">
+        <MealSummary />
         <Meals />
       </main>
-    </CartProvder>
+      <footer className="site-footer">
+        <div className="site-shell footer-inner">
+          <span className="footer-brand">Highbee Takeout</span>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+      {cartIsOpen && <Cart onClose={() => setCartIsOpen(false)} />}
+    </CartContextProvider>
   );
 }
 
-export default App;

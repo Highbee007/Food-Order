@@ -1,9 +1,6 @@
 import AvailableMeals from "./AvailableMeal";
 
-
-const Meals = (props) => {
+export default function Meals() {
   return <AvailableMeals />;
-};
+}
 
-
-export default Meals;

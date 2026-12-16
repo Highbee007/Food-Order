@@ -1,54 +1,42 @@
-import { useRef, useState } from "react";
-import Input from "../../UI/Input/Input";
+import { useEffect, useState } from "react";
 import classes from "./MealForm.module.css";
 
+export default function MealForm({ id, name, onAdd }) {
+  const [amount, setAmount] = useState("1");
+  const [added, setAdded] = useState(0);
+  const fieldId = "amount-" + id;
 
-const MealForm = (props) => {
-  const [amountIsValid, setAmountIsValid] = useState(true);
-  const amountInputRef = useRef();
+  useEffect(() => {
+    if (!added) return;
+    const timer = window.setTimeout(() => setAdded(0), 1200);
+    return () => window.clearTimeout(timer);
+  }, [added]);
 
-
-  const submitHandler = (event) => {
+  function submit(event) {
     event.preventDefault();
-    const enteredAmount = amountInputRef.current.value;
-    const enteredAmountNumber = +enteredAmount;
-
-
-    if (
-      enteredAmount.trim().length === 0 ||
-      enteredAmountNumber < 1 ||
-      enteredAmountNumber > 5
-    ) {
-      setAmountIsValid(false);
-      return;
-    }
-
-
-    props.onAddToCart(enteredAmountNumber);
-
-
-  };
-
+    const quantity = Number(amount);
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 5) return;
+    onAdd(quantity);
+    setAdded((count) => count + 1);
+  }
 
   return (
-    <form className={classes.form} onSubmit={submitHandler}>
-      <Input
-        ref={amountInputRef}
-        label="Amount"
-        input={{
-          id: "amount",
-          type: "number",
-          min: "1",
-          max: "5",
-          step: "1",
-          defaultValue: "1",
-        }}
+    <form className={classes.form} onSubmit={submit}>
+      <label className="visually-hidden" htmlFor={fieldId}>Quantity for {name}</label>
+      <input
+        id={fieldId}
+        type="number"
+        min="1"
+        max="5"
+        step="1"
+        required
+        value={amount}
+        onChange={(event) => setAmount(event.target.value)}
       />
-      <button>+ Add</button>
-      {!amountIsValid && <p>Please input a valid amount (1 - 5)</p>}
+      <button className={classes.add} type="submit" aria-label={`Add ${name} to cart`}>
+        <span aria-hidden="true">{added ? "✓" : "+"}</span> {added ? "Added" : "Add"}
+      </button>
     </form>
   );
-};
+}
 
-
-export default MealForm;

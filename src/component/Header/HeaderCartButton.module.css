@@ -1,72 +1,31 @@
 .button {
-  cursor: pointer;
-  font: inherit;
-  border: none;
-  background-color: rgba(70, 50, 27, 0.87);
-  color: white;
-  padding: 0.75rem 3rem;
-  display: flex;
-  justify-content: space-around;
+  display: inline-flex;
   align-items: center;
-  border-radius: 25px;
-  font-weight: bold;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.65rem;
+  padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.55rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
-.button:hover,
-.button:active {
-  background-color: rgb(34, 25, 14);
-}
+.button:hover { background: #453225; }
+.icon { display: flex; }
+.icon svg { width: 1.05rem; height: 1.05rem; }
 
 .badge {
-  background-color: rgb(34, 25, 14);
-  padding: 0.25rem 1rem;
-  border-radius: 25px;
-  margin-left: 1rem;
-  font-weight: bold;
+  min-width: 1.42rem;
+  min-height: 1.42rem;
+  padding-inline: 0.3rem;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--honey);
+  font-size: 0.75rem;
+  line-height: 1.42rem;
+  text-align: center;
 }
 
-.icon {
-  width: 1.35rem;
-  height: 1.35rem;
-  color: white;
-  margin-right: 0.5rem;
-}
-
-.badge:hover,
-.badge:active {
-  background-color: rgba(70, 50, 27, 0.87);
-}
-
-.bump {
-    animation: bump 300ms ease-out;
-}
-
-@keyframes bump {
-    0% {
-        transform: scale(1);
-    }
-
-    10% {
-        transform: scale(0.9);
-    }
-
-    30% {
-        transform: scale(1.1);
-    }
-    50% {
-        transform: scale(1.15);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-@media screen and (max-width: 700px) {
-  .button > span:nth-child(2) {
-    display: none;
-  } 
-
-  .button {
-    max-width: 3rem;
-  }
-}

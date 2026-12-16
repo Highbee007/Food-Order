@@ -1,23 +1,26 @@
-import classes from "./HeaderCartButton.module.css";
-import CartIcon from "./CartIcon";
 import { useContext } from "react";
 import CartContext from "../../store/cart-context";
+import CartIcon from "./CartIcon";
+import classes from "./HeaderCartButton.module.css";
 
-const HeaderCartButton = (props) => {
-  const cartCtx = useContext(CartContext);
-  const numberOfCartItems = cartCtx.items.reduce((curNumber, item) => {
-    return curNumber + item.amount;
-  }, 0);
+export default function HeaderCartButton({ onOpen }) {
+  const { itemCount } = useContext(CartContext);
 
   return (
-    <button className={classes.button} onClick={props.show}>
-      <span className={classes.icon}>
-        <CartIcon />
-      </span>
-      <span>Your Cart</span>
-      <span className={classes.badge}>{numberOfCartItems}</span>
+    <button
+      type="button"
+      className={classes.button}
+      aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+      aria-haspopup="dialog"
+      onClick={(event) => {
+        event.currentTarget.focus();
+        onOpen();
+      }}
+    >
+      <span className={classes.icon} aria-hidden="true"><CartIcon /></span>
+      Cart
+      <span className={classes.badge} aria-hidden="true">{itemCount}</span>
     </button>
   );
-};
+}
 
-export default HeaderCartButton;

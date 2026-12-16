@@ -1,74 +1,53 @@
-.meals {
-  max-width: 80rem;
-  width: 100%;
-  margin: 2rem auto;
-  animation: meals-appear 1s ease-out forwards;
+.section { padding-block: clamp(2.25rem, 4vw, 4rem) 4.25rem; }
+
+.heading {
   display: flex;
-  justify-content: space-evenly;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.05rem;
 }
 
+.heading h2 {
+  margin: 0;
+  font: 800 clamp(3rem, 5.1vw, 4.45rem)/0.9 var(--display);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
 
-.meals ul {
-  list-style: none;
+.heading h2 span { color: var(--rust); }
+.heading p { margin: 0; color: var(--muted); font-size: 0.91rem; font-weight: 700; white-space: nowrap; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.55rem;
+}
+
+.filters button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed="true"] { border-color: var(--honey); background: var(--honey); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.55rem);
   margin: 0;
   padding: 0;
-  max-width: 25rem;
-  width: 100%;
+  list-style: none;
 }
 
+@media (max-width: 850px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
 
-.card {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  border-radius: 14px;
-  background-color: white;
-}
-
-
-@keyframes meals-appear {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
-  }
-
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-@media screen and (max-width: 1200px) {
-  .meals {
-    margin: 1rem auto;
-    display: flex;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-  }
-}
-
-
-@media screen and (max-width: 800px) {
-  .meals {
-    max-width: 80%;
-    width: 100%;
-    margin: 1rem auto;
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-
-  .meals ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: 18rem;
-    width: 100%;
-    overflow: hidden;
-  }
-}

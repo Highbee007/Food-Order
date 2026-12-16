@@ -1,26 +1,23 @@
+import { formatPrice } from "../Meals/menu";
 import classes from "./CartItem.module.css";
 
-const CartItem = (props) => {
-  const price = `$${props.price.toFixed(2)}`;
+export default function CartItem({ item, onRemove, onAdd }) {
+  const { id, image, priceCents, name, amount } = item;
 
   return (
-    <li className={classes["cart-item"]}>
-      <div className={classes.dish}>
-        <div className={classes.image}>
-          <img src={props.image} alt={props.name} />
+    <li className={classes.item}>
+      <img src={image} alt="" />
+      <div className={classes.details}>
+        <h3>{name}</h3>
+        <span>{formatPrice(priceCents)} each</span>
+        <div className={classes.quantity} role="group" aria-label={`Quantity for ${name}`}>
+          <button type="button" aria-label={`Remove one ${name}`} onClick={() => onRemove(id)}>−</button>
+          <span aria-live="polite">{amount}</span>
+          <button type="button" aria-label={`Add one ${name}`} onClick={() => onAdd(id)}>+</button>
         </div>
-        <h2>{props.name}</h2>
       </div>
-      <div className={classes.summary}>
-        <span className={classes.price}>{price}</span>
-        <span className={classes.amount}>x {props.amount}</span>
-      </div>
-      <div className={classes.actions}>
-        <button onClick={props.onRemove}>−</button>
-        <button onClick={props.onAdd}>+</button>
-      </div>
+      <strong>{formatPrice(priceCents * amount)}</strong>
     </li>
   );
-};
+}
 
-export default CartItem;
